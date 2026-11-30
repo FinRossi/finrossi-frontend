@@ -6,41 +6,59 @@ function getMesAnterior(mes){
   return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
 }
 
-function renderComparativo(lancs,mes){
-  const mesAnt=getMesAnterior(mes);
-  const doMes=lancs.filter(l=>l.data.startsWith(mes));
-  const doAnt=lancs.filter(l=>l.data.startsWith(mesAnt));
-
-  const rec=doMes.filter(l=>l.tipo==='receita').reduce((a,b)=>a+b.val,0);
-  const des=doMes.filter(l=>l.tipo==='despesa').reduce((a,b)=>a+b.val,0);
-  const recAnt=doAnt.filter(l=>l.tipo==='receita').reduce((a,b)=>a+b.val,0);
-  const desAnt=doAnt.filter(l=>l.tipo==='despesa').reduce((a,b)=>a+b.val,0);
-
-  if(!doAnt.length){document.getElementById('dash-comparativo').innerHTML='';return}
-
-  const linha = (rotulo, ant, atual, invertido) => {
-    const diff = atual - ant;
-    const pct = ant > 0 ? ((diff / ant) * 100).toFixed(1) : 0;
-    const bom = invertido ? diff <= 0 : diff >= 0;
-    return `<tr>
-      <td>${rotulo}</td>
-      <td class="ced-ant"><span class="ced-num">${fmtD(ant)}</span></td>
-      <td><span class="ced-num">${fmtD(atual)}</span></td>
-      <td class="${bom ? 'ced-pos' : 'ced-neg'}">${diff >= 0 ? '↑' : '↓'} ${decimalLocal(Math.abs(pct))}%</td>
+// ─── Tabela de meses (Comparativo e "Todos os meses" usam a mesma) ────────────
+// Cada valor vem com a variação em relação ao mês anterior: ↑ verde quando é bom (receita e saldo
+// subindo, despesa caindo) e ↓ vermelho quando é ruim. Sem base no mês anterior: sem porcentagem.
+const NOME_MOEDA_TABELA = IDIOMA==='en'
+  ? {BRL:'Brazilian reais',AUD:'Australian dollars',USD:'US dollars',EUR:'euros',GBP:'British pounds'}
+  : {BRL:'reais',AUD:'dólar australiano',USD:'dólar americano',EUR:'euro',GBP:'libra'};
+function totaisDoMes(lancs, m){
+  const doM = lancs.filter(l => l.data.startsWith(m));
+  const rec = doM.filter(l => l.tipo==='receita').reduce((a,b) => a + b.val, 0);
+  const des = doM.filter(l => l.tipo==='despesa').reduce((a,b) => a + b.val, 0);
+  return { rec, des, saldo: rec - des, qtd: doM.length };
+}
+function variacaoMes(atual, ant, sobeBom){
+  if(!ant) return '';                                   // sem base no mês anterior
+  const pct = (atual - ant) / Math.abs(ant) * 100;
+  if(Math.abs(pct) < 0.05) return '<small class="tm-var">=</small>';
+  const subiu = pct > 0, bom = sobeBom ? subiu : !subiu;
+  return `<small class="tm-var ${bom ? 'bom' : 'ruim'}">${subiu ? '↑' : '↓'} ${decimalLocal(Math.abs(pct).toFixed(1))}%</small>`;
+}
+function linhasMeses(lancs, meses, mesSel, mesAtual){
+  const num = v => fmtNumero(v, 2);   // sem o símbolo em cada célula (o texto do cartão diz a moeda): cabe no celular
+  return meses.map(m => {
+    const t = totaisDoMes(lancs, m), a = totaisDoMes(lancs, getMesAnterior(m));
+    return `<tr onclick="filtrarMes('${m}')" class="mes-row${m===mesSel ? ' ativo' : ''}">
+      <td class="tm-mes">${mesLbl(m+'-01')}${m===mesAtual ? ' <span class="fr-selo destaque">atual</span>' : ''}</td>
+      <td class="tm-val pos">${num(t.rec)}${variacaoMes(t.rec, a.rec, true)}</td>
+      <td class="tm-val">${num(t.des)}${variacaoMes(t.des, a.des, false)}</td>
+      <td class="tm-val tm-saldo${t.saldo<0 ? ' neg' : ''}">${t.saldo<0 ? '−' : ''}${num(Math.abs(t.saldo))}${variacaoMes(t.saldo, a.saldo, true)}</td>
+      <td class="col-qtd-lancs tm-qtd">${t.qtd}</td>
     </tr>`;
-  };
-  document.getElementById('dash-comparativo').innerHTML=`
-    <div class="card card-full">
-      <div class="ced-titulo-card">Comparativo<span>${mesLbl(mesAnt+'-01')} e ${mesLbl(mes+'-01')}</span></div>
-      <div style="overflow-x:auto"><table class="ced-tabela">
-        <thead><tr><th></th><th>${mesLbl(mesAnt+'-01')}</th><th>${mesLbl(mes+'-01')}</th><th>Variação</th></tr></thead>
-        <tbody>
-          ${linha('Receitas', recAnt, rec, false)}
-          ${linha('Despesas', desAnt, des, true)}
-          ${linha('Saldo', recAnt - desAnt, rec - des, false)}
-        </tbody>
-      </table></div>
+  }).join('');
+}
+function tabelaMeses(titulo, sub, linhas){
+  return `<div class="card card-full" style="margin-bottom:16px">
+      <h3>${titulo}</h3>
+      <p class="fr-card-sub"><span>Valores em</span> ${NOME_MOEDA_TABELA[moedaDash()] || moedaDash()}<span>. Toque num mês para ver o dashboard dele.</span></p>${sub || ''}
+      <div class="tm-wrap">
+        <table class="tm-tabela">
+          <thead><tr>
+            <th class="tm-mes">Mês</th><th class="tm-val">Receitas</th><th class="tm-val">Despesas</th><th class="tm-val">Saldo</th><th class="col-qtd-lancs tm-qtd">Lançamentos</th>
+          </tr></thead>
+          <tbody>${linhas}</tbody>
+        </table>
+      </div>
     </div>`;
+}
+
+// Comparativo: o mês escolhido e o anterior, no mesmo formato da tabela "Todos os meses"
+function renderComparativo(lancs,mes){
+  const el = document.getElementById('dash-comparativo'); if(!el) return;
+  const mesAnt = getMesAnterior(mes);
+  if(!lancs.some(l => l.data.startsWith(mesAnt))){ el.innerHTML = ''; return; }
+  el.innerHTML = tabelaMeses('Comparativo', '', linhasMeses(lancs, [mes, mesAnt], getMesFiltro(), curMes()));
 }
 
 // Gráfico por categoria: mostra despesas ou receitas do mês (escolha no próprio cartão)
@@ -548,37 +566,7 @@ function renderTodosMeses(){
 
   if(!meses.length){container.innerHTML='';return;}
 
-  // Valor sem o "R$" repetido em cada célula (o cabeçalho já diz que é dinheiro): cabe no celular
-  const num = v => fmtNumero(v, 2);   // sem o símbolo (o cabeçalho já diz que é dinheiro)
-  const rows=meses.map(m=>{
-    const doM=lancs.filter(l=>l.data.startsWith(m));
-    const rec=doM.filter(l=>l.tipo==='receita').reduce((a,b)=>a+b.val,0);
-    const des=doM.filter(l=>l.tipo==='despesa').reduce((a,b)=>a+b.val,0);
-    const saldo=rec-des;
-    const qtd=doM.length;
-    const ativo=m===mesSel;
-    return`<tr onclick="filtrarMes('${m}')" class="mes-row${ativo?' ativo':''}">
-      <td class="tm-mes">${mesLbl(m+'-01')}${m===mesAtual?' <span class="fr-selo destaque">atual</span>':''}</td>
-      <td class="tm-val pos">${num(rec)}</td>
-      <td class="tm-val">${num(des)}</td>
-      <td class="tm-val tm-saldo${saldo<0?' neg':''}">${saldo<0?'−':''}${num(Math.abs(saldo))}</td>
-      <td class="col-qtd-lancs tm-qtd">${qtd}</td>
-    </tr>`;
-  }).join('');
-
-  container.innerHTML=`
-    <div class="card card-full" style="margin-bottom:16px">
-      <h3>Todos os meses</h3>
-      <p class="fr-card-sub">Valores em reais. Toque num mês para ver o dashboard dele.</p>
-      <div class="tm-wrap">
-        <table class="tm-tabela">
-          <thead><tr>
-            <th class="tm-mes">Mês</th><th class="tm-val">Receitas</th><th class="tm-val">Despesas</th><th class="tm-val">Saldo</th><th class="col-qtd-lancs tm-qtd">Lançamentos</th>
-          </tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>
-    </div>`;
+  container.innerHTML = tabelaMeses('Todos os meses', '', linhasMeses(lancs, meses, mesSel, mesAtual));
 }
 
 function filtrarMes(mes){

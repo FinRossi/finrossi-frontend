@@ -782,3 +782,13 @@ I18N_EN_ADD({
 I18N_EN_ADD({
   'Mostrando só os lançamentos em': 'Showing only transactions in', 'Voltar para': 'Back to',
 }, []);
+
+// ═══ Tabela de meses — 30/11/2026 ═══
+I18N_EN_ADD({
+  'Valores em': 'Values in', '. Toque num mês para ver o dashboard dele.': '. Tap a month to see its dashboard.', 
+}, []);
+
+// ═══ Barra de atalhos do celular — 30/11/2026 ═══
+I18N_EN_ADD({
+  'Investir': 'Invest', 'Renda': 'Income', 'Contas': 'Bills', 'Agenda': 'Calendar', 
+}, []);

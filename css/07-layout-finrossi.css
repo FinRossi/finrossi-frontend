@@ -364,6 +364,9 @@
 .tm-tabela .tm-val.pos{color:var(--green)}
 .tm-tabela .tm-val.neg{color:color-mix(in srgb,var(--red) 72%,var(--text))}
 .tm-tabela .tm-qtd{text-align:center;color:var(--muted);font-size:12px}
+.tm-tabela .tm-var{display:block;margin-top:3px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;color:var(--muted)}
+.tm-tabela .tm-var.bom{color:var(--green)}
+.tm-tabela .tm-var.ruim{color:var(--red)}
 .tm-tabela .mes-row{cursor:pointer}
 .tm-tabela .mes-row.ativo{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .tm-tabela .mes-row.ativo .tm-mes{color:var(--accent);font-weight:500}
@@ -387,6 +390,8 @@
 .cat-leg-nome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cat-leg-val{color:var(--muted);white-space:nowrap}
 .cat-leg-pct{text-align:right}
+/* Celular: o gráfico de categorias fica em cima e a legenda embaixo, com espaço para o nome da categoria */
+@media(max-width:600px){#dash-card-chart-cat>div:has(>.chart-wrap){flex-direction:column;align-items:stretch!important}#dash-card-chart-cat>div:has(>.chart-wrap)>.chart-wrap{margin:0 auto}}
 .cat-leg.fora{opacity:.5}
 .cat-leg.fora .cat-leg-nome{text-decoration:line-through}
 .cat-leg.fora .cat-leg-pct{font-size:11px;color:var(--muted)}
