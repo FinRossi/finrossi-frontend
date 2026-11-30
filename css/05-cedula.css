@@ -131,3 +131,9 @@
 .ced-delta.neg{color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);border:1px solid color-mix(in srgb,var(--red) 35%,transparent)}
 @keyframes ced-delta{0%{opacity:0;transform:translateY(6px)}10%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-4px)}}
 @media(max-width:767px){.ced-item .ced-valor-linha{gap:8px;justify-content:flex-end}}
+
+/* Dashboard em outra moeda: aviso com o caminho de volta para a moeda da conta */
+.ced-outra-moeda{position:relative;z-index:2;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+.ced-outra-moeda button{font:inherit;font-size:12.5px;color:var(--accent);background:transparent;border:1px solid var(--ced-gravura);border-radius:6px;height:28px;padding:0 10px;cursor:pointer}
+.ced-outra-moeda button:hover{border-color:var(--accent)}
+@media(max-width:767px){.ced-outra-moeda button{height:32px}}

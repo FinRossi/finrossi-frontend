@@ -777,3 +777,8 @@ I18N_EN_ADD({
 I18N_EN_ADD({
   'Ver em tela cheia': 'View full screen', 
 }, []);
+
+// ═══ Dashboard em outra moeda — 30/11/2026 ═══
+I18N_EN_ADD({
+  'Mostrando só os lançamentos em': 'Showing only transactions in', 'Voltar para': 'Back to',
+}, []);

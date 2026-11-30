@@ -208,6 +208,7 @@ function refreshDash(){
         <div class="ced-rotulo">Patrimônio líquido</div>
         <div class="ced-valor-linha"><div class="ced-valor${pat<0?' ced-negativo':''}" id="ced-valor-pat">${mostra('pat')}</div>${cedDeltaHTML('ced-valor-pat')}</div>
         <div class="ced-var">${varTxt(varPct(pat, patAnt), false)}</div>
+        ${moedaDash()!==MOEDA?`<div class="ced-outra-moeda"><span>Mostrando só os lançamentos em</span> ${SIMBOLO_MOEDA[moedaDash()]}<button type="button" onclick="trocarMoedaDash(MOEDA)"><span>Voltar para</span> ${simboloMoeda()}</button></div>`:''}
       </div></div>
       <div class="ced-extrato">
         ${[['Receitas', 'rec', varPct(rec, recAnt), false], ['Despesas', 'des', varPct(des, desAnt), true], ['Saldo disponível', 'sal', varPct(saldo, saldoAnt), false]]

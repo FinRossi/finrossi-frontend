@@ -29,11 +29,17 @@ const lancsConta=()=>(pd().lancs||[]).filter(daConta);
 function fmtMoedaDe(v,moeda,casas){ return fmtMoeda(v,casas===0?0:2,moeda||MOEDA); }   // mesmo formato do fmtMoeda
 // ─── Moeda que o Dashboard mostra (seletor no Patrimônio líquido) ─────────────
 // A da conta (padrão) ou outra moeda que tenha lançamentos: o Dashboard inteiro passa a mostrar só os
-// lançamentos daquela moeda, sem converter (saldos separados). Lembrada por perfil, só neste aparelho.
+// lançamentos daquela moeda, sem converter (saldos separados). Vale só enquanto o app está aberto: ao abrir
+// de novo, o Dashboard volta para a moeda da conta (antes ficava guardada e o real "sumia" — Lucas, 30/11/2026).
 // Investimentos, cartões, Score e as outras telas continuam na moeda da conta.
 const moedasComLanc=()=>[MOEDA,...MOEDAS_LANC.filter(m=>m!==MOEDA&&(pd().lancs||[]).some(l=>moedaDoLanc(l)===m))];
-function moedaDash(){ let m=null; try{ m=localStorage.getItem('fin_moeda_dash_'+cp); }catch(e){} return m&&moedasComLanc().includes(m)?m:MOEDA; }
-function trocarMoedaDash(m){ try{ localStorage.setItem('fin_moeda_dash_'+cp,m); }catch(e){} refreshDash(); }
+function moedaDash(){ let m=null; try{ m=sessionStorage.getItem('fin_moeda_dash_'+cp); }catch(e){} return m&&moedasComLanc().includes(m)?m:MOEDA; }
+function trocarMoedaDash(m){ try{ if(m===MOEDA) sessionStorage.removeItem('fin_moeda_dash_'+cp); else sessionStorage.setItem('fin_moeda_dash_'+cp,m); }catch(e){}
+  // Selos "+ R$ …" e contagens em andamento são da moeda anterior: não podem aparecer na nova (05b-cedula.js)
+  try{ [_cedDeltas,_cedContas].forEach(o=>Object.keys(o).forEach(k=>delete o[k])); }catch(e){}
+  refreshDash(); }
+// Escolha antiga guardada para sempre (versão anterior): apaga, para o app abrir na moeda da conta
+try{ Object.keys(localStorage).filter(k=>k.startsWith('fin_moeda_dash_')).forEach(k=>localStorage.removeItem(k)); }catch(e){}
 const lancsDash=()=>{ const m=moedaDash(); return (pd().lancs||[]).filter(l=>moedaDoLanc(l)===m); };
 const fmtD=v=>fmtMoeda(v,2,moedaDash());   // dinheiro do Dashboard, na moeda que ele mostra
 // Saldos por moeda dos lançamentos fora da moeda da conta: { USD: {rec, des, saldo, recMes, desMes} }
