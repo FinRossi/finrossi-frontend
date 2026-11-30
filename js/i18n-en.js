@@ -772,3 +772,8 @@ I18N_EN_ADD({
 }, [
   [/^Cena (\d+)$/, 'Scene $1'],
 ]);
+
+// ═══ Gráfico em tela cheia — 30/11/2026 ═══
+I18N_EN_ADD({
+  'Ver em tela cheia': 'View full screen', 
+}, []);

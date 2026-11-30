@@ -103,7 +103,7 @@
         // Eixo de valores: reais compactos em português ("R$ 3,2 mil"), sem rótulos repetidos
         if(s.axis === 'y' || s === o.scales.y){
           s.ticks.maxTicksLimit = 5;
-          const noDash = !!(chart.canvas && chart.canvas.closest && chart.canvas.closest('#sec-dashboard'));
+          const noDash = !!(chart.canvas && chart.canvas.closest && chart.canvas.closest('#sec-dashboard, [data-moeda-dash]'));   // [data-moeda-dash]: gráfico do Dashboard aberto em tela cheia
           s.ticks.callback = v => simboloMoeda(noDash && typeof moedaDash === 'function' ? moedaDash() : undefined) + ' ' + COMPACTO.format(v);
         }
       });
