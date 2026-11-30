@@ -744,3 +744,31 @@ I18N_EN_ADD({
   [/^(.+ · .+)$/, function(m){ return m.split(' · ').map(function(p){ return t(p.replace(/(\d)% a\.a\.$/, '$1% p.a.')); }).join(' · '); }],
 ]);
 function _relPerEN(p){ return p === 'na semana' ? 'this week' : p === 'no período' ? 'in the period' : 'this month'; }
+
+// ═══ Comercial (/comercial/) — 30/11/2026 ════════════════════════════════════
+I18N_EN_ADD({
+  'FinRossi — Seu dinheiro, finalmente organizado': 'FinRossi — Your money, finally organised',
+  'Conheça o FinRossi.': 'Meet FinRossi.',
+  'No fim do mês, para onde foi o seu dinheiro?': 'At the end of the month, where did your money go?',
+  'Delivery': 'Takeaway', 'Combustível': 'Fuel', 
+  'Patrimônio, receitas e despesas em um painel só, atualizados na hora.': 'Net worth, income and expenses in one dashboard, updated instantly.',
+  'Tire uma foto da nota.': 'Take a photo of the receipt.', 'O FinRossi lê para você.': 'FinRossi reads it for you.',
+  'SUPERMERCADO': 'SUPERMARKET', 'Arroz 5kg': 'Rice 5kg', 'Café 500g': 'Coffee 500g', 'Frutas': 'Fruit',
+  'TOTAL': 'TOTAL', 
+  'Pagamento': 'Payment', 'Supermercado': 'Supermarket',
+  'Lançado em segundos': 'Recorded in seconds',
+  'Metas que andam': 'Goals that move', 'com você.': 'with you.',
+  'Viagem de férias': 'Holiday trip',
+  'Faltam 5 meses no seu ritmo atual': '5 months to go at your current pace', 'Faltam 8 meses no seu ritmo atual': '8 months to go at your current pace',
+  'Streaming vence amanhã': 'Streaming is due tomorrow', 'Fatura do cartão fecha em 3 dias': 'Card statement closes in 3 days', 'Limite usado: 38%': 'Limit used: 38%',
+  'Cartões, faturas e assinaturas sob controle, com aviso antes de vencer.': 'Cards, statements and subscriptions under control, with reminders before they’re due.',
+  'Real, dólar, euro:': 'Real, dollar, euro:', 'cada moeda com o seu saldo.': 'each currency with its own balance.',
+  'Saiba como está a sua': 'See how your', 'saúde financeira.': 'financial health is doing.', 'Relatórios em PDF': 'PDF reports',
+  'Só você vê os seus dados.': 'Only you see your data.',
+  'Conexão criptografada, senha protegida e nem a equipe do FinRossi lê as suas finanças.': 'Encrypted connection, protected password, and not even the FinRossi team reads your finances.',
+  'Comece grátis': 'Start free', 'hoje.': 'today.', '30 dias de teste, sem cartão. No celular e no computador.': '30-day trial, no card needed. On your phone and computer.',
+  'Criar minha conta grátis': 'Create my free account', 'Ver os planos': 'See the plans',
+  'Pausar': 'Pause', 'Continuar': 'Continue', 'Assistir de novo': 'Watch again', 'Toque nas laterais para avançar ou voltar': 'Tap the sides to go forward or back', 'Cenas': 'Scenes',
+}, [
+  [/^Cena (\d+)$/, 'Scene $1'],
+]);
