@@ -211,12 +211,15 @@ async function salvarEdicaoLanc(){
   closeModal('modal-editar-lanc');
 }
 
-async function remLanc(id){  pd().lancs=pd().lancs.filter(l=>l.id!==id);
+async function remLanc(id){
+  if(!confirm('Excluir este lançamento?')) return;   // antes apagava no primeiro toque, sem perguntar
+  pd().lancs=pd().lancs.filter(l=>l.id!==id);
   refreshDash();
   renderHistorico();
   saveCollection('lancs');
 }
 async function remInv(id){
+  if(!confirm('Excluir este investimento?')) return;
   pd().invs=pd().invs.filter(i=>i.id!==id);
   renderInvs();
   refreshDash();

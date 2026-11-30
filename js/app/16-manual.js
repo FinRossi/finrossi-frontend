@@ -57,7 +57,7 @@ const MANUAL_SECTIONS=[
   ]},
   {icon:'💵',titulo:'Renda Passiva',cor:'var(--green)',desc:'Calcule quanto precisa investir para viver de renda. (Disponível no perfil Pessoal)',itens:[
     'Informe a <strong>taxa mensal</strong> dos seus investimentos e o IR',
-    'Veja quanto patrimônio precisa para gerar R$5k, R$10k ou R$120k por mês',
+    'Veja quanto patrimônio precisa para gerar a renda mensal que você quer',
     'Compare dois cenários de taxa lado a lado',
     'A simulação mostra o prazo com o seu aporte mensal atual'
   ]},

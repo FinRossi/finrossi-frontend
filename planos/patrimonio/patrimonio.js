@@ -291,7 +291,7 @@ function renderScoreTabHTML(){
           </div>
           <div class="pt-nivel">
             <strong style="color:${r.cor}">${r.nivel}</strong>
-            <span>Sua saúde financeira está ${r.nivel.toLowerCase()} este mês</span>
+            <span>Nível da sua saúde financeira este mês</span>
           </div>
         </div>
         <div>

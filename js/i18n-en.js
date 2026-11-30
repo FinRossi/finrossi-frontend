@@ -691,3 +691,56 @@ I18N_EN_ADD({
   [/^Sua avaliação: (\d) de 5 · mudar$/, 'Your rating: $1 of 5 · change'],
   [/^(\d) estrelas?: (.+)$/, function(m, n, r){ return n + ' star' + (n === '1' ? '' : 's'); }],
 ]);
+
+// ═══ Auditoria de 30/11/2026 — textos achados em português nas telas em inglês ══════════════
+I18N_EN_ADD({
+  'Toque numa categoria para tirar do gráfico': 'Tap a category to hide it from the chart', 'Tirar do gráfico': 'Hide from chart',
+  'Saídas': 'Outgoings', 'Excluir lançamento': 'Delete transaction', 
+  'Atualizar saldo': 'Update balance', 'Editar meta': 'Edit goal', 'Excluir meta': 'Delete goal', ', saldo final': ', final balance',
+  'de 100': 'out of 100', 'O que compõe seu score': 'What makes up your score', 'Nível da sua saúde financeira este mês': 'Your financial health level this month',
+  'Taxa de poupança': 'Savings rate', 'Estabilidade de gastos': 'Spending stability', 'Hábito de investir': 'Investing habit', 'Consistência de registro': 'Recording consistency',
+  
+  'Quanto sobra da renda depois das despesas': 'How much of your income is left after expenses',
+  'Quantos meses de despesas seu patrimônio cobre': 'How many months of expenses your wealth covers',
+  'Quão previsíveis são seus gastos mês a mês': 'How predictable your spending is month to month',
+  'Se você investe com regularidade': 'Whether you invest regularly', 'Quantos dias você registrou lançamentos': 'How many days you recorded transactions',
+  'poucos dados ainda': 'not enough data yet', 'Resumo do período': 'Period summary', 'sem base anterior': 'no previous data', 'sem receita': 'no income',
+  'Guardado da renda': 'Saved from income', 'Score calculado com os dados de hoje.': 'Score calculated with today’s data.',
+  'Aplicado no período': 'Invested in the period', 'Total da carteira': 'Portfolio total', 'Parte da sobra investida': 'Share of the surplus invested',
+  'Contas fixas do próximo período': 'Fixed bills for the next period',
+  'Veja quanto patrimônio precisa para gerar a renda mensal que você quer': 'See how much wealth you need to generate the monthly income you want',
+  'Nenhuma assinatura ou conta recorrente vence no próximo período.': 'No subscription or recurring bill is due in the next period.',
+  'Você já chegou lá': 'You’re already there', 'Seu patrimônio já cobre essa renda': 'Your wealth already covers this income', 'Mais de 100 anos': 'More than 100 years',
+  'Veja quanto patrimônio precisa para gerar R$5k, R$10k ou R$120k por mês': 'See how much wealth you need to generate $5k, $10k or $120k a month',
+  
+}, [
+  [/^Parcelas em andamento — (\d+) compra\(s\)$/, 'Instalments in progress — $1 purchase(s)'],
+  [/^(.+)\/mês$/, function(m, a){ return t(a) + '/month'; }],
+  [/^([^,]+), (crédito|débito|transferência|pix|dinheiro|boleto|outro)$/i, function(m, c, mt){
+    return t(c) + ', ' + ({ 'crédito':'credit', 'débito':'debit', 'transferência':'transfer', 'pix':'Pix', 'dinheiro':'cash', 'boleto':'boleto', 'outro':'other' })[mt.toLowerCase()]; }],
+  [/^(\d+) anos? e (\d+) m[eê]s(?:es)?$/, function(m, a, b){ return a + (a === '1' ? ' year' : ' years') + ' and ' + b + (b === '1' ? ' month' : ' months'); }],
+  [/^(\d+) anos?$/, function(m, a){ return a + (a === '1' ? ' year' : ' years'); }],
+  [/^([\d.,]+) m[eê]s(?:es)?$/, function(m, a){ return a + (a === '1' ? ' month' : ' months'); }],
+  [/^(\d+) meses analisados$/, '$1 months analysed'],
+  [/^(\d+) dias? este mês$/, function(m, a){ return a + (a === '1' ? ' day' : ' days') + ' this month'; }],
+  [/^até (\d{2}\/\d{2}\/\d{4})$/, 'by $1'],
+  [/^× (\d+) meses = (.+) total$/, '× $1 months = $2 total'],
+  [/^Você tem ([\d.,]+%) do necessário$/, 'You have $1 of what you need'],
+  [/^Falta acumular (.+), você tem ([\d.,]+%)$/, '$1 still to go — you have $2'],
+  [/^(\d+) lançamentos?$/, function(m, n){ return n + (n === '1' ? ' transaction' : ' transactions'); }],
+  [/^de 100, (.+)$/, function(m, n){ return 'out of 100, ' + t(n.charAt(0).toUpperCase() + n.slice(1)).toLowerCase(); }],
+  [/^(\S*\d[\d.,]*) de (\S*\d[\d.,]*)$/, '$1 of $2'],
+  [/^FinRossi\. Relatório gerado a partir dos lançamentos registrados no app\. Gerado em (.+) às (.+)\.$/, 'FinRossi. Report generated from the transactions recorded in the app. Generated on $1 at $2.'],
+  // Recomendações do relatório
+  [/^As despesas passaram as receitas em (.+) (no mês|na semana|no período)\. Vale revisar os maiores gastos abaixo\.$/, function(m, v, p){ return 'Expenses exceeded income by ' + v + ' ' + _relPerEN(p) + '. It’s worth reviewing the biggest expenses below.'; }],
+  [/^Você guardou (.+) da renda (no mês|na semana|no período)\. Uma meta saudável é guardar pelo menos 10%\.$/, function(m, v, p){ return 'You saved ' + v + ' of your income ' + _relPerEN(p) + '. A healthy target is to save at least 10%.'; }],
+  [/^Você guardou (.+) da renda (no mês|na semana|no período)\. Acima dos 20% recomendados\.$/, function(m, v, p){ return 'You saved ' + v + ' of your income ' + _relPerEN(p) + '. Above the recommended 20%.'; }],
+  [/^Os gastos com (.+) subiram (.+) em relação ao período anterior \(mais (.+)\)\.$/, function(m, c, v, x){ return 'Spending on ' + t(c) + ' rose ' + v + ' compared with the previous period (' + x + ' more).'; }],
+  [/^Suas despesas caíram (.+) em relação ao período anterior\.$/, 'Your expenses fell $1 compared with the previous period.'],
+  [/^Sobraram (.+) e nada foi investido (no mês|na semana|no período)\. Investir parte da sobra ajuda a reserva a crescer\.$/, function(m, v, p){ return v + ' was left over and nothing was invested ' + _relPerEN(p) + '. Investing part of the surplus helps your savings grow.'; }],
+  [/^Suas assinaturas somam (.+) por mês, (.+) da renda\. Confira se usa todas\.$/, 'Your subscriptions add up to $1 a month, $2 of your income. Check that you use them all.'],
+  [/^No próximo período vencem (\d+) contas? fixas?, somando (.+)\.$/, function(m, n, v){ return n + (n === '1' ? ' fixed bill is' : ' fixed bills are') + ' due in the next period, totalling ' + v + '.'; }],
+  // Por último: "parte · parte · parte" — traduz cada parte que tiver tradução (tipo de investimento, descrição do score…)
+  [/^(.+ · .+)$/, function(m){ return m.split(' · ').map(function(p){ return t(p.replace(/(\d)% a\.a\.$/, '$1% p.a.')); }).join(' · '); }],
+]);
+function _relPerEN(p){ return p === 'na semana' ? 'this week' : p === 'no período' ? 'in the period' : 'this month'; }

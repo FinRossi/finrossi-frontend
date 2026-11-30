@@ -53,24 +53,25 @@ function exportarExcel(){
       }catch(e){alert('Não consegui preparar a planilha. Verifique a internet e tente de novo.');return;}
     }
     const wb=XLSX.utils.book_new();
+    const en=IDIOMA==='en', T=s=>en&&window.t?window.t(s):s;   // inglês: cabeçalhos, tipos e categorias traduzidos
     if(expLanc&&lancs.length){
       const rows=[...lancs].sort((a,b)=>a.data.localeCompare(b.data)).map((l,i)=>({
-        '#':i+1,'Tipo':l.tipo.charAt(0).toUpperCase()+l.tipo.slice(1),
-        'Descrição':l.desc,'Categoria':l.cat,'Valor':l.val,'Moeda':moedaDoLanc(l),
-        'Data':l.data.split('-').reverse().join('/'),'Mês':mesLbl(l.data.slice(0,7)+'-01'),'Obs':l.obs||''
+        '#':i+1,[en?'Type':'Tipo']:T(l.tipo.charAt(0).toUpperCase()+l.tipo.slice(1)),
+        [en?'Description':'Descrição']:l.desc,[en?'Category':'Categoria']:T(l.cat),[en?'Amount':'Valor']:l.val,[en?'Currency':'Moeda']:moedaDoLanc(l),
+        [en?'Date':'Data']:l.data.split('-').reverse().join('/'),[en?'Month':'Mês']:mesLbl(l.data.slice(0,7)+'-01'),[en?'Notes':'Obs']:l.obs||''
       }));
       const ws=XLSX.utils.json_to_sheet(rows);
       ws['!cols']=[{wch:4},{wch:12},{wch:28},{wch:14},{wch:14},{wch:8},{wch:12},{wch:10},{wch:25}];
-      XLSX.utils.book_append_sheet(wb,ws,'Lançamentos');
+      XLSX.utils.book_append_sheet(wb,ws,en?'Transactions':'Lançamentos');
     }
     if(expInv&&invs.length){
       const rows=invs.map((v,i)=>({
-        '#':i+1,'Nome':v.nome,'Tipo':v.tipo,'Valor (R$)':v.val,
-        'Rent.':v.rent||'','Banco':v.banco||'','Data':v.data.split('-').reverse().join('/')
+        '#':i+1,[en?'Name':'Nome']:v.nome,[en?'Type':'Tipo']:T(v.tipo),[(en?'Amount':'Valor')+' ('+simboloMoeda()+')']:v.val,
+        [en?'Return':'Rent.']:v.rent||'',[en?'Bank':'Banco']:v.banco||'',[en?'Date':'Data']:v.data.split('-').reverse().join('/')
       }));
       const ws2=XLSX.utils.json_to_sheet(rows);
       ws2['!cols']=[{wch:4},{wch:25},{wch:25},{wch:14},{wch:16},{wch:18},{wch:12}];
-      XLSX.utils.book_append_sheet(wb,ws2,'Investimentos');
+      XLSX.utils.book_append_sheet(wb,ws2,en?'Investments':'Investimentos');
     }
     if(!wb.SheetNames.length){alert('Nenhum dado para exportar.');return;}
     const now=new Date();

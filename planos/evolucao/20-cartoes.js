@@ -257,7 +257,7 @@ function renderCartoes(){
       return `<div class="ext-linha" style="grid-template-columns:44px 1fr auto">
         <div class="ext-dia"><b>${l.data.slice(8,10)}</b><span>${MESES_CURTOS[+l.data.slice(5,7)-1]}</span></div>
         <div style="min-width:0"><div class="ext-tit">${escHTML(l.desc)}</div><div class="ext-meta">${escHTML(l.cat)}, ${cartao?`${escHTML(cartao.nome)} final ${escHTML(cartao.final)}`:'cartão removido'}</div></div>
-        <div class="ext-valor">− ${fmtR(l.val).replace(/^R\$\s?/,'')}</div>
+        <div class="ext-valor">− ${fmtNumero(l.val,2)}</div>
       </div>`;
     }).join('') : '';
 

@@ -35,7 +35,7 @@ function renderHistorico(){
     grupos[grupos.length-1].itens.push(l);
   });
 
-  const valorFmt=v=>fmtR(v).replace(/^R\$\s?/,'');
+  const valorFmt=v=>fmtNumero(v,2);   // sem o símbolo, no formato da região (antes só tirava "R$ ")
   cont.innerHTML=grupos.map(g=>{
     const [yr,mo]=g.mes.split('-');
     // Totais do mês: só a moeda da conta. Outras moedas têm o próprio saldo, numa linha à parte (sem converter).
