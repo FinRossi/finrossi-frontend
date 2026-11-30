@@ -764,10 +764,12 @@ body.sb-minimizado .dock-favoritos{
 .dash-outras-moedas .om-card>span{font-size:12px;color:var(--muted)}
 
 /* ── Gráfico em tela cheia ("modo foco", js/app/43-grafico-tela-cheia.js) ── */
-.gtc-btn{position:absolute;top:-6px;right:-6px;z-index:3;width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:color-mix(in srgb,var(--surface) 85%,transparent);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.55;transition:opacity .15s,color .15s,border-color .15s;padding:0}
-.gtc-btn svg{width:15px;height:15px}
+.gtc-card{position:relative}
+.gtc-card>:first-child{padding-right:24px}   /* título/selo do cartão não encostam no botão */
+.gtc-btn{position:absolute;top:6px;right:6px;z-index:3;width:28px;height:28px;border-radius:7px;border:1px solid var(--border);background:color-mix(in srgb,var(--surface) 85%,transparent);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.55;transition:opacity .15s,color .15s,border-color .15s;padding:0}
+.gtc-btn svg{width:14px;height:14px}
 .gtc-btn[hidden]{display:none}
-.chart-wrap:hover .gtc-btn,.gtc-btn:focus-visible{opacity:1}
+.gtc-card:hover>.gtc-btn,.gtc-btn:focus-visible{opacity:1}
 .gtc-btn:hover{color:var(--accent);border-color:var(--accent)}
 @media(hover:none){.gtc-btn{opacity:.85}}
 html.gtc-aberto,html.gtc-aberto body{overflow:hidden}

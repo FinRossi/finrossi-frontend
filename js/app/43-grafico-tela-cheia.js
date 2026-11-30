@@ -83,21 +83,27 @@
   window.addEventListener('popstate', () => { if(aberto) fechar(true); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape' && aberto) fechar(); });
 
-  // Põe o botão ⤢ em cada gráfico (os que aparecem depois também: telas dos planos, redesenhos)
+  // Põe o botão ⤢ na pontinha do canto superior direito do cartão de cada gráfico (os que aparecem depois
+  // também: telas dos planos, redesenhos). Sem cartão em volta, fica no canto do próprio gráfico.
   function marcar(){
     document.querySelectorAll('.chart-wrap > canvas').forEach(cv => {
-      const wrap = cv.parentElement;
-      if(wrap.querySelector(':scope > .gtc-btn')) return;
+      if(cv._gtcBtn) return;
+      const host = cv.closest('.card') || cv.parentElement;
+      if(!cv._gtcDbl){ cv._gtcDbl = true; cv.addEventListener('dblclick', () => abrirGraficoTelaCheia(cv)); }
+      // O cartão já tem botão, mas o gráfico foi trocado (redesenho): o botão passa a abrir o novo
+      const antigo = host.querySelector(':scope > .gtc-btn');
+      if(antigo){ if(!(antigo._cv && antigo._cv.isConnected)){ antigo._cv = cv; cv._gtcBtn = antigo; } return; }
+      host.classList.add('gtc-card');
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'gtc-btn'; b.innerHTML = ICONE_ABRIR;
       b.setAttribute('aria-label', 'Ver em tela cheia'); b.title = 'Ver em tela cheia';
-      b.onclick = e => { e.stopPropagation(); abrirGraficoTelaCheia(cv); };
-      wrap.appendChild(b);
-      cv.addEventListener('dblclick', () => abrirGraficoTelaCheia(cv));
+      b.onclick = e => { e.stopPropagation(); abrirGraficoTelaCheia(b._cv); };
+      b._cv = cv; cv._gtcBtn = b;
+      host.appendChild(b);
     });
     // Botão só onde há gráfico desenhado (ex.: categorias sem despesas no mês não têm gráfico)
-    document.querySelectorAll('.chart-wrap > .gtc-btn').forEach(b => {
-      const cv = b.parentElement.querySelector(':scope > canvas');
+    document.querySelectorAll('.gtc-btn').forEach(b => {
+      const cv = b._cv;
       b.hidden = !(cv && window.Chart && Chart.getChart(cv) && cv.style.display !== 'none');
     });
   }
